@@ -127,15 +127,15 @@ fn get_process_pid_and_handle() -> Result<(Pid, ProcessHandle)> {
 unsafe fn get_penalty_start_frame(handle: ProcessHandle, game_assembly: usize) -> Option<i32> {
     let mut penalty_start_frame = DataMember::<i32>::new(handle);
     penalty_start_frame.set_offset(vec![
-        game_assembly + 0x4A63578,
-        0xB8,
-        0x0,
-        0xC0,
-        0x28,
-        0x288,
-        0x98,
-        0xB0,
-        0x44
+        game_assembly + 0x5707458, // InGame_TypeInfo
+        0xB8,                      // Il2CppClass::static_fields
+        0x0,                       // InGame.instance
+        0xC0,                      // InGame.bridge
+        0x28,                      // UnityToSimulation.simulation
+        0x2A8,                     // Simulation.map
+        0xA0,                      // Map.spawner
+        0xB0,                      // Spawner.bossBloonManager
+        0x44,                      // BossBloonManager.penaltyStartFrame
     ]);
     penalty_start_frame.read().ok()
 }
@@ -143,13 +143,13 @@ unsafe fn get_penalty_start_frame(handle: ProcessHandle, game_assembly: usize) -
 unsafe fn get_round_time(handle: ProcessHandle, game_assembly: usize) -> Option<i32> {
     let mut round_time = DataMember::<i32>::new(handle);
     round_time.set_offset(vec![
-        game_assembly + 0x4A63578,
-        0xB8,
-        0x0,
-        0xC0,
-        0x28,
-        0x30,
-        0x10
+        game_assembly + 0x5707458, // InGame_TypeInfo
+        0xB8,                      // Il2CppClass::static_fields
+        0x0,                       // InGame.instance
+        0xC0,                      // InGame.bridge
+        0x28,                      // UnityToSimulation.simulation
+        0x30,                      // Simulation.time
+        0x10,                      // SimulationTime.elapsed
     ]);
     round_time.read().ok()
 }
